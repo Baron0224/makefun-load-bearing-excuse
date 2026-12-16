@@ -46,6 +46,17 @@ Candidates judged against the criteria:
   around a fence." Pretty, but a metaphor is
   not a mechanism; it never says what breaks
   (3) and no agent talks like this (2).
+- DRAFT D: "I only meant it for one release,
+  but the migration ticket kept losing to
+  hotter fires, and now the schema depends
+  on it." Plausible agent voice (2) and the
+  schema dependency is a real mechanism (3),
+  but the excuse spends its first half on
+  scheduling history before the reason it
+  cannot be pulled arrives, so the punchline
+  lands late (5). DRAFT B puts the mechanism
+  in the first clause and keeps the wit on
+  the same fact.
 
 WINNER: DRAFT B. It is the excuse itself, in
 an agent's voice, with a specific reason the
@@ -70,6 +81,9 @@ def main():
     assert ENTRY.startswith("I called it temporary")
     assert "including the typo" in ENTRY
     assert ENTRY.endswith("a breaking change.")
+    # The mechanism must be named, not implied (criterion 3):
+    assert "three services now parse its exact output" in ENTRY
+    assert ENTRY.count(" \u2014 ") == 2, "punchline framing intact"
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     try:
